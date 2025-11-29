@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Day 3 — Diary for Riya 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fff8fb;--accent:#ff6b9a;--card:#fff;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#fff8fb 0%,#fff6f9 100%);color:#222}
+    .wrap{max-width:920px;margin:26px auto;padding:20px}
+
+    header{text-align:center;margin-bottom:6px}
+    h1{font-family:'Dancing Script',cursive;color:var(--accent);font-size:2.6rem;margin:6px 0}
+    p.lead{color:var(--muted);margin-top:4px}
+
+    .card{background:var(--card);border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 18px 40px rgba(0,0,0,0.06);border:1px dashed rgba(255,107,154,0.12)}
+
+    .diary-row{display:flex;gap:18px;flex-direction:column}
+    @media(min-width:880px){.diary-row{flex-direction:row}}
+
+    .left{flex:0 0 320px}
+    .right{flex:1}
+
+    .polaroid{background:linear-gradient(180deg,#fff,#fff6f8);padding:12px;border-radius:12px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,0.06)}
+    .polaroid img{width:100%;border-radius:10px}
+    .caption{font-size:.9rem;color:var(--muted);margin-top:8px}
+
+    .entry{font-size:1.02rem;line-height:1.7;color:#2b2b2b}
+    .entry .signature{font-family:'Dancing Script',cursive;color:var(--accent);display:block;margin-top:12px;font-size:1.2rem}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+    .ghost{background:transparent;border:2px solid rgba(255,107,154,0.12);color:var(--accent);padding:8px 12px;border-radius:12px}
+
+    .note{margin-top:12px}
+    textarea{width:100%;min-height:90px;padding:12px;border-radius:12px;border:1px solid #ffeaf0;background:#fffefc}
+
+    .gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .gallery img{width:290px;height:390px;object-fit:cover;border-radius:10px;border:6px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,0.06)}
+
+    .floating-heart{position:fixed;z-index:80;pointer-events:none;font-size:20px}
+
+    footer{text-align:center;color:var(--muted);padding:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Riya's Day 3 — Little Diary 🌸</h1>
+      <p class="lead">A handwritten-feel page — gentle, stylish and cosy. Save a note for Riya or play the song to set the mood.</p>
+    </header>
+
+    <section class="card diary-row">
+      <div class="left">
+        <div class="polaroid">
+          <img src="IMG-20250606-WA0034.jpg" alt="Riya">
+          <div class="caption">Riya — my favourite human</div>
+        </div>
+
+        <div style="margin-top:12px;text-align:center">
+          <button class="btn" id="playToggle">Play Song ▶</button>
+          <button class="ghost" id="confetti">Celebrate</button>
+        </div>
+
+        <div style="margin-top:12px;text-align:center">
+          <audio id="audio" controls src="tere-hawaale-laal-singh-chaddha-320-kbps_luwsrFvH.mp3"></audio>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="entry">
+          <p><strong>Okeyyy, so Day 3 ki baat sunn.</strong><br>
+         Aur Riya, ek baat honestly CA banna koi easy cheez nahi hoti, but tu waise bhi easy cheezon ke liye thodi bani hai? 😭 Tu 11th mein hi jitna focus kar rahi hai na, woh dekh ke lagta hai ki tu definitely apna goal achieve karegi. Beech-beech mein thoda gussa, thoda stress normal hai… bas give up mat karna.
+
+        Tu smart hai, capable hai, aur sabse important consistent ho. CA banne ka perfect combo already tere paas hai. Bas dheere-dheere chalti rehna… one day tu khud proudly bolegi, “haan, I did it.” 🌸📚✨
+          <span class="signature">— Tera kupiyaa</span>
+        </div>
+
+        <div class="note">
+          <label for="noteText" style="font-weight:700">Write a tiny diary note for Riya</label>
+          <textarea id="noteText">Riya — tum hi meri inspiration ho. Love you 💖</textarea>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn" id="saveNote">Save</button>
+            <button class="ghost" id="copyNote">Copy</button>
+            <button class="ghost" id="shareNote">Share</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4 style="margin:6px 0">Photos</h4>
+          <div class="gallery">
+            <img src="IMG-20250615-WA0165.jpg" alt="p1">
+            <img src="IMG-20250708-WA0001.jpg" alt="p2">
+            <img src="IMG-20250313-WA0017.jpg" alt="p4">
+            <img src="IMG-20250615-WA0035.jpg" alt="p5">
+            <img src="IMG-20250615-WA0066.jpg" alt="p6">
+            <img src="IMG-20251021-WA0005.jpg" alt="p7">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Handmade with love 💖 — Day 3 Diary</footer>
+  </div>
+
+  <div id="floatingHeart" class="floating-heart" style="display:none">💖</div>
+
+  <script>
+    // audio play toggle
+    const audio = document.getElementById('audio');
+    const playToggle = document.getElementById('playToggle');
+    playToggle.addEventListener('click', ()=>{
+      if(audio.paused){ audio.play(); playToggle.textContent='Pause ⏸'; } else { audio.pause(); playToggle.textContent='Play Song ▶'; }
+    });
+
+    // save, copy, share note
+    document.getElementById('saveNote').addEventListener('click', ()=>{ localStorage.setItem('diary_note', document.getElementById('noteText').value); toast('Saved locally'); });
+    document.getElementById('copyNote').addEventListener('click', async ()=>{ await navigator.clipboard.writeText(document.getElementById('noteText').value); toast('Copied to clipboard'); });
+    document.getElementById('shareNote').addEventListener('click', ()=>{ const v=encodeURIComponent(document.getElementById('noteText').value); window.location.href = `mailto:?subject=${encodeURIComponent('A note for Riya')}&body=${v}`; });
+
+    // load saved
+    const saved = localStorage.getItem('diary_note'); if(saved) document.getElementById('noteText').value = saved;
+
+    // confetti-like celebration (emoji) when clicking celebrate
+    document.getElementById('confetti').addEventListener('click', ()=>{ for(let i=0;i<40;i++){ setTimeout(()=>spawnEmoji(), i*25); } });
+    function spawnEmoji(){ const e=document.createElement('div'); e.textContent = ['✨','💖','🎉','🌸'][Math.floor(Math.random()*4)]; e.style.position='fixed'; e.style.left = (10 + Math.random()*80)+'vw'; e.style.top='-8vh'; e.style.fontSize=(12+Math.random()*28)+'px'; e.style.zIndex=999; document.body.appendChild(e); const dur = 3000+Math.random()*2400; e.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${window.innerHeight+120}px)`,opacity:0}],{duration:dur,easing:'ease-out'}); setTimeout(()=>e.remove(),dur+50); }
+
+    // little toast helper
+    function toast(t){ const n=document.createElement('div'); n.textContent=t; n.style.position='fixed'; n.style.right='18px'; n.style.bottom='18px'; n.style.background='rgba(0,0,0,0.7)'; n.style.color='white'; n.style.padding='8px 12px'; n.style.borderRadius='10px'; n.style.zIndex=999; document.body.appendChild(n); setTimeout(()=>n.remove(),1500); }
+
+    // small floating heart on save
+    document.getElementById('saveNote').addEventListener('click', ()=>{ const h = document.getElementById('floatingHeart'); h.style.left = (20 + Math.random()*60)+'vw'; h.style.top = (60 + Math.random()*20)+'vh'; h.style.display='block'; h.style.opacity='1'; h.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-180px)',opacity:0}],{duration:1200,easing:'ease-out'}); setTimeout(()=>h.style.display='none',1300); });
+  </script>
+</body>
+</html>
+
